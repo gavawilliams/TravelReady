@@ -1,0 +1,8 @@
+{
+  "name": "Travel Ready",
+  "short_name": "TravelReady",
+  "display": "standalone",
+  "start_url": "./",
+  "background_color": "#1565ff",
+  "theme_color": "#1565ff"
+}
