@@ -1,160 +1,267 @@
 const state = JSON.parse(
     localStorage.getItem("travelReady")
 ) || {
-    trips:[
-        {
-            name:"Japan 2027",
-            categories:[
-                {
-                    name:"Documents",
-                    items:["Passport","Visa"]
-                }
-            ]
-        }
-    ]
+    houseDeparture: [
+        { text: "Lock Front Door", done: false },
+        { text: "Turn Off Oven", done: false },
+        { text: "Set Alarm", done: false }
+    ],
+    trips: [],
+    shoppingLists: []
 };
 
-function save(){
+function save() {
     localStorage.setItem(
         "travelReady",
         JSON.stringify(state)
     );
 }
 
-function showHome(){
+function showHome() {
 
     app.innerHTML = `
         <div class="card">
+            <h2>Travel Ready</h2>
+
             <button onclick="showHouse()">
-                House Departure
+                🏠 House Departure
             </button>
 
             <button onclick="showTrips()">
-                Packing Lists
+                🧳 Packing Lists
             </button>
 
             <button onclick="showShopping()">
-                Shopping Lists
+                🛒 Shopping Lists
             </button>
 
             <button onclick="showTemplates()">
-                Templates
+                📋 Templates
             </button>
         </div>
     `;
 }
 
-function showTrips(){
+function showHouse() {
+
+    const tasks = state.houseDeparture;
+
+    const completed =
+        tasks.filter(t => t.done).length;
+
+    const percent =
+        tasks.length === 0
+            ? 0
+            : Math.round(
+                  (completed / tasks.length) * 100
+              );
 
     let html = `
     <div class="card">
-    <h2>Packing Lists</h2>
+
+        <h2>🏠 House Departure</h2>
+
+        <p>
+            ${completed} of ${tasks.length}
+            Complete
+        </p>
+
+        <div
+          style="
+            background:#ddd;
+            height:12px;
+            border-radius:20px;
+            overflow:hidden;
+            margin-bottom:16px;
+          ">
+            <div
+              style="
+                width:${percent}%;
+                height:100%;
+                background:#22c55e;
+              ">
+            </div>
+        </div>
     `;
 
-    state.trips.forEach((trip,i)=>{
+    tasks.forEach((task, index) => {
 
         html += `
-        <button onclick="openTrip(${i})">
-            ${trip.name}
-        </button>`;
+        <div style="
+             display:flex;
+             align-items:center;
+             gap:8px;
+             margin-bottom:8px;">
+             
+            <input
+                type="checkbox"
+                ${task.done ? "checked" : ""}
+                onchange="toggleTask(${index})">
+
+            <span style="flex:1;">
+                ${task.text}
+            </span>
+
+            <button
+                onclick="editTask(${index})">
+                ✏️
+            </button>
+
+            <button
+                onclick="deleteTask(${index})">
+                🗑
+            </button>
+
+        </div>
+        `;
     });
 
     html += `
-        <button onclick="addTrip()">
-            + New Trip
-        </button>
-    </div>`;
 
-    app.innerHTML = html;
-}
+      <hr>
 
-function addTrip(){
+      <button onclick="addTask()">
+          ➕ Add Task
+      </button>
 
-    let name = prompt("Trip Name");
+      <button onclick="clearChecks()">
+          Clear Checks
+      </button>
 
-    if(!name) return;
+      <button onclick="showHome()">
+          Back
+      </button>
 
-    state.trips.push({
-        name:name,
-        categories:[]
-    });
-
-    save();
-    showTrips();
-}
-
-function openTrip(index){
-
-    const trip = state.trips[index];
-
-    let html = `
-    <div class='card'>
-    <h2>${trip.name}</h2>
-    `;
-
-    trip.categories.forEach(cat=>{
-
-        html += `
-        <div>
-            <h3>${cat.name}</h3>
-        </div>`;
-    });
-
-    html += `
     </div>
     `;
 
     app.innerHTML = html;
 }
 
-function showHouse(){
+function addTask() {
 
-    app.innerHTML = `
-    <div class="card">
-        <h2>House Departure</h2>
+    const text = prompt(
+        "New Task Name"
+    );
 
-        <label>
-            <input type="checkbox">
-            Lock Front Door
-        </label><br>
+    if (!text) return;
 
-        <label>
-            <input type="checkbox">
-            Turn Off Oven
-        </label><br>
+    state.houseDeparture.push({
+        text: text,
+        done: false
+    });
 
-        <label>
-            <input type="checkbox">
-            Set Alarm
-        </label>
-    </div>`;
+    save();
+    showHouse();
 }
 
-function showShopping(){
+function editTask(index) {
 
-    app.innerHTML = `
-    <div class="card">
-    <h2>Shopping Lists</h2>
-    </div>`;
+    const current =
+        state.houseDeparture[index];
+
+    const updated = prompt(
+        "Edit Task",
+        current.text
+    );
+
+    if (!updated) return;
+
+    current.text = updated;
+
+    save();
+    showHouse();
 }
 
-function showTemplates(){
+function deleteTask(index) {
+
+    const confirmed = confirm(
+        "Delete this task?"
+    );
+
+    if (!confirmed) return;
+
+    state.houseDeparture.splice(
+        index,
+        1
+    );
+
+    save();
+    showHouse();
+}
+
+function toggleTask(index) {
+
+    state.houseDeparture[index].done =
+        !state.houseDeparture[index].done;
+
+    save();
+    showHouse();
+}
+
+function clearChecks() {
+
+    const confirmed = confirm(
+        "Clear all checkbox selections?"
+    );
+
+    if (!confirmed) return;
+
+    state.houseDeparture.forEach(
+        task => task.done = false
+    );
+
+    save();
+    showHouse();
+}
+
+function showTrips() {
 
     app.innerHTML = `
-    <div class="card">
-      <h2>Templates</h2>
+      <div class="card">
+        <h2>🧳 Packing Lists</h2>
+        <p>Coming next version</p>
 
-      International Travel<br>
-      Business Trip<br>
-      Beach Holiday
+        <button onclick="showHome()">
+            Back
+        </button>
+      </div>
+    `;
+}
 
-    </div>`;
+function showShopping() {
+
+    app.innerHTML = `
+      <div class="card">
+        <h2>🛒 Shopping Lists</h2>
+        <p>Coming next version</p>
+
+        <button onclick="showHome()">
+            Back
+        </button>
+      </div>
+    `;
+}
+
+function showTemplates() {
+
+    app.innerHTML = `
+      <div class="card">
+        <h2>📋 Templates</h2>
+        <p>Coming next version</p>
+
+        <button onclick="showHome()">
+            Back
+        </button>
+      </div>
+    `;
 }
 
 showHome();
 
-if('serviceWorker' in navigator){
+if ("serviceWorker" in navigator) {
+
     navigator.serviceWorker.register(
-        'service-worker.js'
+        "service-worker.js"
     );
 }
