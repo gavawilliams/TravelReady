@@ -1,3 +1,5 @@
+const app = document.getElementById("app");
+
 const state = JSON.parse(
     localStorage.getItem("travelReady")
 ) || {
