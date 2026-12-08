@@ -1,4 +1,4 @@
-const app = document.getElementById("app");
+lookconst app = document.getElementById("app");
 
 const state = JSON.parse(
     localStorage.getItem("travelReady")
@@ -46,98 +46,19 @@ function showHome() {
 
 function showHouse() {
 
-    const tasks = state.houseDeparture;
+    app.innerHTML = `
+        <div class="card">
 
-    const completed =
-        tasks.filter(t => t.done).length;
+            <h2>House Departure</h2>
 
-    const percent =
-        tasks.length === 0
-            ? 0
-            : Math.round(
-                  (completed / tasks.length) * 100
-              );
+            <p>Test Screen Working</p>
 
-    let html = `
-    <div class="card">
-
-        <h2>🏠 House Departure</h2>
-
-        <p>
-            ${completed} of ${tasks.length}
-            Complete
-        </p>
-
-        <div
-          style="
-            background:#ddd;
-            height:12px;
-            border-radius:20px;
-            overflow:hidden;
-            margin-bottom:16px;
-          ">
-            <div
-              style="
-                width:${percent}%;
-                height:100%;
-                background:#22c55e;
-              ">
-            </div>
-        </div>
-    `;
-
-    tasks.forEach((task, index) => {
-
-        html += `
-        <div style="
-             display:flex;
-             align-items:center;
-             gap:8px;
-             margin-bottom:8px;">
-             
-            <input
-                type="checkbox"
-                ${task.done ? "checked" : ""}
-                onchange="toggleTask(${index})">
-
-            <span style="flex:1;">
-                ${task.text}
-            </span>
-
-            <button
-                onclick="editTask(${index})">
-                ✏️
-            </button>
-
-            <button
-                onclick="deleteTask(${index})">
-                🗑
+            <button onclick="showHome()">
+                Back
             </button>
 
         </div>
-        `;
-    });
-
-    html += `
-
-      <hr>
-
-      <button onclick="addTask()">
-          ➕ Add Task
-      </button>
-
-      <button onclick="clearChecks()">
-          Clear Checks
-      </button>
-
-      <button onclick="showHome()">
-          Back
-      </button>
-
-    </div>
     `;
-
-    app.innerHTML = html;
 }
 
 function addTask() {
