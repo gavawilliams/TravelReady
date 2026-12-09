@@ -1,42 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
+const app = document.getElementById("app");
 
-<head>
-    <meta charset="UTF-8">
+app.innerHTML = `
+<div class="card">
+    <h2>Travel Ready Debug</h2>
 
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0">
+    <p>JavaScript loaded successfully.</p>
 
-    <title>Travel Ready</title>
-
-    <link rel="manifest" href="manifest.json">
-
-    <link rel="stylesheet" href="styles.css">
-
-    <meta name="theme-color" content="#1565ff">
-</head>
-
-<body>
-
-    <header class="header">
-
-        <h1>Travel Ready</h1>
-
-        <p>
-            Never leave without knowing everything is done.
-        </p>
-
-    </header>
-
-    <main id="app">
-
-        Loading...
-
-    </main>
-
-    <script src="app.js"></script>
-
-</body>
-
-</html>
+    <button onclick="alert('House button works')">
+        House Departure
+    </button>
+</div>
+`;
