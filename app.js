@@ -1,13 +1,22 @@
+const app = document.getElementById("app");
+
 const state = JSON.parse(
     localStorage.getItem("travelReady")
 ) || {
     houseDeparture: [
-        { text: "Lock Front Door", done: false },
-        { text: "Turn Off Oven", done: false },
-        { text: "Set Alarm", done: false }
-    ],
-    trips: [],
-    shoppingLists: []
+        {
+            text: "Lock Front Door",
+            done: false
+        },
+        {
+            text: "Turn Off Oven",
+            done: false
+        },
+        {
+            text: "Set Alarm",
+            done: false
+        }
+    ]
 };
 
 function save() {
@@ -21,42 +30,81 @@ function showHome() {
 
     app.innerHTML = `
         <div class="card">
+
             <h2>Travel Ready</h2>
 
             <button onclick="showHouse()">
                 🏠 House Departure
             </button>
 
-            <button onclick="showTrips()">
+            <button onclick="comingSoon()">
                 🧳 Packing Lists
             </button>
 
-            <button onclick="showShopping()">
+            <button onclick="comingSoon()">
                 🛒 Shopping Lists
             </button>
 
-            <button onclick="showTemplates()">
+            <button onclick="comingSoon()">
                 📋 Templates
             </button>
+
         </div>
     `;
 }
 
 function showHouse() {
 
-    app.innerHTML = `
+    const tasks = state.houseDeparture;
+
+    let html = `
         <div class="card">
 
-            <h2>House Departure</h2>
+            <h2>🏠 House Departure</h2>
+    `;
 
-            <p>Test Screen Working</p>
+    tasks.forEach((task, index) => {
 
-            <button onclick="showHome()">
-                Back
-            </button>
+        html += `
+            <div style="margin-bottom:12px">
+
+                <input
+                    type="checkbox"
+                    ${task.done ? "checked" : ""}
+                    onchange="toggleTask(${index})">
+
+                ${task.text}
+
+                <button onclick="editTask(${index})">
+                    ✏️
+                </button>
+
+                <button onclick="deleteTask(${index})">
+                    🗑
+                </button>
+
+            </div>
+        `;
+    });
+
+    html += `
+
+        <button onclick="addTask()">
+            Add Task
+        </button>
+
+        <button onclick="clearChecks()">
+            Clear Checks
+        </button>
+
+        <button onclick="showHome()">
+            Back
+        </button>
 
         </div>
     `;
+
+    app.innerHTML = html;
 }
 
 function addTask() {
@@ -78,17 +126,15 @@ function addTask() {
 
 function editTask(index) {
 
-    const current =
-        state.houseDeparture[index];
-
-    const updated = prompt(
+    const text = prompt(
         "Edit Task",
-        current.text
+        state.houseDeparture[index].text
     );
 
-    if (!updated) return;
+    if (!text) return;
 
-    current.text = updated;
+    state.houseDeparture[index].text =
+        text;
 
     save();
     showHouse();
@@ -96,11 +142,13 @@ function editTask(index) {
 
 function deleteTask(index) {
 
-    const confirmed = confirm(
-        "Delete this task?"
-    );
-
-    if (!confirmed) return;
+    if (
+        !confirm(
+            "Delete this task?"
+        )
+    ) {
+        return;
+    }
 
     state.houseDeparture.splice(
         index,
@@ -117,16 +165,9 @@ function toggleTask(index) {
         !state.houseDeparture[index].done;
 
     save();
-    showHouse();
 }
 
 function clearChecks() {
-
-    const confirmed = confirm(
-        "Clear all checkbox selections?"
-    );
-
-    if (!confirmed) return;
 
     state.houseDeparture.forEach(
         task => task.done = false
@@ -136,52 +177,31 @@ function clearChecks() {
     showHouse();
 }
 
-function showTrips() {
+function comingSoon() {
 
     app.innerHTML = `
-      <div class="card">
-        <h2>🧳 Packing Lists</h2>
-        <p>Coming next version</p>
+        <div class="card">
 
-        <button onclick="showHome()">
-            Back
-        </button>
-      </div>
-    `;
-}
+            <h2>Coming Soon</h2>
 
-function showShopping() {
+            <p>
+                This section will be added
+                in the next version.
+            </p>
 
-    app.innerHTML = `
-      <div class="card">
-        <h2>🛒 Shopping Lists</h2>
-        <p>Coming next version</p>
+            <button onclick="showHome()">
+                Back
+            </button>
 
-        <button onclick="showHome()">
-            Back
-        </button>
-      </div>
-    `;
-}
-
-function showTemplates() {
-
-    app.innerHTML = `
-      <div class="card">
-        <h2>📋 Templates</h2>
-        <p>Coming next version</p>
-
-        <button onclick="showHome()">
-            Back
-        </button>
-      </div>
+        </div>
     `;
 }
 
 showHome();
 
-if ("serviceWorker" in navigator) {
-
+if (
+    "serviceWorker" in navigator
+) {
     navigator.serviceWorker.register(
         "service-worker.js"
     );
