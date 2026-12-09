@@ -1,11 +1,24 @@
-alert("app.js loaded");
-
 const app = document.getElementById("app");
 
 app.innerHTML = `
-<h2>Travel Ready</h2>
+<div class="card">
+    <h2>Travel Ready</h2>
 
-<button>
-House Departure
-</button>
+    <button id="houseBtn">
+        🏠 House Departure
+    </button>
+</div>
 `;
+
+document
+    .getElementById("houseBtn")
+    .addEventListener("click", () => {
+
+        app.innerHTML = `
+            <div class="card">
+                <h2>House Departure</h2>
+
+                <p>Success!</p>
+            </div>
+        `;
+    });
