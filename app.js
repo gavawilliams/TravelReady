@@ -1,5 +1,7 @@
 const app = document.getElementById("app");
 
+let editMode = false;
+
 const state = JSON.parse(
     localStorage.getItem("travelReady")
 ) || {
@@ -53,52 +55,121 @@ function showHome() {
     `;
 }
 
+function toggleEditMode() {
+    editMode = !editMode;
+    showHouse();
+}
+
 function showHouse() {
 
     const tasks = state.houseDeparture;
+
+    const completed =
+        tasks.filter(t => t.done).length;
+
+    const percent =
+        tasks.length
+            ? Math.round(
+                (completed / tasks.length) * 100
+              )
+            : 0;
 
     let html = `
         <div class="card">
 
             <h2>🏠 House Departure</h2>
+
+            <p>
+                ${completed} of ${tasks.length}
+                Complete
+            </p>
+
+            <div style="
+                background:#ddd;
+                height:12px;
+                border-radius:20px;
+                overflow:hidden;
+                margin-bottom:16px;
+            ">
+                <div style="
+                    width:${percent}%;
+                    height:100%;
+                    background:#22c55e;
+                ">
+                </div>
+            </div>
     `;
 
     tasks.forEach((task, index) => {
 
         html += `
-            <div style="margin-bottom:12px">
+        <div style="
+            display:flex;
+            align-items:center;
+            gap:8px;
+            margin-bottom:12px;
+            padding:8px 0;
+        ">
 
-                <input
-                    type="checkbox"
-                    ${task.done ? "checked" : ""}
-                    onchange="toggleTask(${index})">
+            <input
+                type="checkbox"
+                ${task.done ? "checked" : ""}
+                onchange="toggleTask(${index})">
 
+            <span style="
+                flex:1;
+                ${task.done
+                    ? 'text-decoration:line-through;color:#777'
+                    : ''}
+            ">
                 ${task.text}
+            </span>
+        `;
 
-                <button onclick="editTask(${index})">
-                    ✏️
+        if (editMode) {
+
+            html += `
+                <button
+                    style="
+                        width:auto;
+                        padding:6px 10px;
+                    "
+                    onclick="editTask(${index})">
+                    ✏
                 </button>
 
-                <button onclick="deleteTask(${index})">
+                <button
+                    style="
+                        width:auto;
+                        padding:6px 10px;
+                    "
+                    onclick="deleteTask(${index})">
                     🗑
                 </button>
+            `;
+        }
 
-            </div>
-        `;
+        html += `</div>`;
     });
 
     html += `
 
+        <hr>
+
         <button onclick="addTask()">
-            Add Task
+            ➕ Add Task
+        </button>
+
+        <button onclick="toggleEditMode()">
+            ${editMode ? "✅ Done Editing" : "✏ Edit Mode"}
         </button>
 
         <button onclick="clearChecks()">
-            Clear Checks
+            🧹 Clear Checks
         </button>
 
         <button onclick="showHome()">
-            Back
+            ← Back
         </button>
 
         </div>
@@ -165,6 +236,7 @@ function toggleTask(index) {
         !state.houseDeparture[index].done;
 
     save();
+    showHouse();
 }
 
 function clearChecks() {
