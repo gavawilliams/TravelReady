@@ -1,209 +1,36 @@
-const app = document.getElementById("app");
+<!DOCTYPE html>
+<html lang="en">
 
-let editMode = false;
+<head>
+    <meta charset="UTF-8">
 
-const state = JSON.parse(
-    localStorage.getItem("travelReady")
-) || {
-    houseDeparture: [
-        {
-            text: "Lock Front Door",
-            done: false
-        },
-        {
-            text: "Turn Off Oven",
-            done: false
-        },
-        {
-            text: "Set Alarm",
-            done: false
-        }
-    ]
-};
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
-function save() {
-    localStorage.setItem(
-        "travelReady",
-        JSON.stringify(state)
-    );
-}
+    <title>Travel Ready</title>
 
-function showHome() {
-    app.innerHTML = `
-        <div class="card">
-            <h2>Travel Ready</h2>
+    <link rel="stylesheet" href="styles.css">
+</head>
 
-            <button id="houseBtn">
-                🏠 House Departure
-            </button>
+<body>
 
-            <button disabled>
-                🧳 Packing Lists (Coming Soon)
-            </button>
+<header class="header">
 
-            <button disabled>
-                🛒 Shopping Lists (Coming Soon)
-            </button>
-        </div>
-    `;
+    <h1>Travel Ready</h1>
 
-    document
-        .getElementById("houseBtn")
-        .addEventListener(
-            "click",
-            showHouse
-        );
-}
+    <p>
+        Never leave without knowing everything is done.
+    </p>
 
-function showHouse() {
+</header>
 
-    const tasks =
-        state.houseDeparture;
+<main id="app">
+    Loading...
+</main>
 
-    const completed =
-        tasks.filter(
-            t => t.done
-        ).length;
+<script src="app.js"></script>
 
-    const percent =
-        tasks.length > 0
-        ? Math.round(
-            completed /
-            tasks.length *
-            100
-          )
-        : 0;
+</body>
 
-    let html = `
-        <div class="card">
-
-            <h2>🏠 House Departure</h2>
-
-            <p>
-                ${percent}% Complete
-            </p>
-
-            <div style="
-                background:#ddd;
-                height:10px;
-                border-radius:20px;
-                overflow:hidden;
-                margin-bottom:16px;
-            ">
-                <div style="
-                    width:${percent}%;
-                    height:100%;
-                    background:#22c55e;
-                ">
-                </div>
-            </div>
-    `;
-
-    tasks.forEach(
-        (task,index) => {
-
-        html += `
-            <div style="
-                display:flex;
-                align-items:center;
-                gap:10px;
-                margin-bottom:10px;
-            ">
-
-                <input
-                    type="checkbox"
-                    ${task.done ? 'checked' : ''}>
-
-                <span style="
-                    flex:1;
-                ">
-                    ${task.text}
-                </span>
-
-                ${
-                    editMode
-                    ?
-                    `
-                    <button
-                        class="mini-edit"
-                        data-index="${index}">
-                        ✏
-                    </button>
-
-                    <button
-                        class="mini-delete"
-                        data-index="${index}">
-                        🗑
-                    </button>
-                    `
-                    : ''
-                }
-
-            </div>
-        `;
-    });
-
-    html += `
-        <hr>
-
-        <button id="addTask">
-            ➕ Add Task
-        </button>
-
-        <button id="editMode">
-            ${
-                editMode
-                ? "✅ Done Editing"
-                : "✏ Edit Mode"
-            }
-        </button>
-
-        <button id="clearChecks">
-            🧹 Clear Checks
-        </button>
-
-        <button id="backHome">
-            ← Back
-        </button>
-
-        </div>
-    `;
-
-    app.innerHTML = html;
-
-    const boxes =
-        app.querySelectorAll(
-            'input[type="checkbox"]'
-        );
-
-    boxes.forEach(
-        (box,index)=>{
-
-        box.addEventListener(
-            "change",
-            ()=>{
-
-                state
-                .houseDeparture[index]
-                .done = box.checked;
-
-                save();
-                showHouse();
-
-            });
-    });
-
-    document
-        .getElementById(
-            "addTask"
-        )
-        .addEventListener(
-            "click",
-            addTask
-        );
-
-    document
-        .getElementById(
-            "editMode"
-        )
-        .
+</html>
